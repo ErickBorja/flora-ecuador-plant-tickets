@@ -1,28 +1,35 @@
-# Flora del Ecuador — Plant Tickets
+﻿# Flora del Ecuador â€” Plant Tickets
 
-Aplicación para validar registros botánicos desde Excel y generar etiquetas en PDF para colecciones de herbario.
+AplicaciÃ³n para validar registros botÃ¡nicos desde Excel y generar etiquetas PDF para colecciones de herbario.
 
-La versión pública incluye una interfaz web con Streamlit y conserva la aplicación de escritorio en Tkinter. El generador PDF existente produce cuatro etiquetas por hoja A4 horizontal; cada etiqueta está diseñada para medir aproximadamente 12 × 9,3 cm.
+La versiÃ³n pÃºblica combina una interfaz web con Streamlit y una aplicaciÃ³n de escritorio para Windows basada en Tkinter. No se incluye la base de datos privada de ninguna colecciÃ³n.
+
+## AplicaciÃ³n web
+**URL pÃºblica:** aÃ±ade aquÃ­ la URL de Streamlit Community Cloud.
 
 ## Funcionalidades
+- Carga de archivos Excel `.xlsx` y `.xlsm`.
+- SelecciÃ³n de hoja de cÃ¡lculo.
+- ValidaciÃ³n de columnas y registros.
+- VisualizaciÃ³n de errores, advertencias y vista previa.
+- GeneraciÃ³n y descarga de etiquetas PDF.
+- AplicaciÃ³n de escritorio para Windows con Tkinter.
+- Pruebas automatizadas con datos sintÃ©ticos.
 
-- Carga de archivos Excel (`.xlsx` y `.xlsm`) desde la interfaz web.
-- Selección de hoja de cálculo.
-- Validación de columnas y registros.
-- Visualización de errores, advertencias y una vista previa.
-- Generación y descarga de etiquetas PDF.
-- Aplicación de escritorio para Windows (Tkinter).
+El generador PDF produce cuatro etiquetas por hoja A4 horizontal; cada etiqueta estÃ¡ diseÃ±ada para medir aproximadamente 12 Ã— 9,3 cm. Comprueba las dimensiones con una impresiÃ³n de prueba antes de usar las etiquetas en una colecciÃ³n oficial.
 
-## Requisitos
+## Capturas de pantalla
+AÃ±ade capturas propias y sin datos sensibles en `docs/images/`, por ejemplo:
+- `app-home.png`
+- `validation-results.png`
+- `pdf-preview.png`
 
-- Python 3.11 o posterior compatible con las dependencias.
-- Para la interfaz web: Streamlit, pandas, openpyxl y ReportLab.
-- Para compilar la aplicación de escritorio: PyInstaller y, opcionalmente, Inno Setup para el instalador.
+No publiques bases reales de colecciones ni PDF con informaciÃ³n restringida.
 
-## Instalación en Windows
+## TecnologÃ­as
+Python, Streamlit, pandas, openpyxl, ReportLab, pytest y Tkinter.
 
-Abre PowerShell en la carpeta del proyecto y ejecuta:
-
+## InstalaciÃ³n en Windows
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -30,54 +37,55 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### Ejecutar la interfaz web
-
+### Ejecutar la web localmente
 ```powershell
 python -m streamlit run web_app.py
 ```
 
-Streamlit mostrará una dirección local en la terminal; ábrela en el navegador.
-
-### Ejecutar la aplicación de escritorio
-
+### Ejecutar la aplicaciÃ³n de escritorio
 ```powershell
 python app.py
 ```
 
-La aplicación de escritorio necesita un entorno gráfico de Windows.
-
-### Ejecutar las pruebas
-
-Instala las dependencias de desarrollo y ejecuta la prueba con datos sintéticos:
-
+### Ejecutar pruebas
 ```powershell
 python -m pip install -r requirements-dev.txt
-python -m pytest
+python -m pytest -q
+python -m pip check
 ```
 
-Las pruebas no necesitan la base de datos privada de un herbario.
-
-### Compilar el ejecutable de Windows
-
+### Compilar ejecutable de Windows
 ```powershell
 python -m pip install -r requirements-build.txt
 python -m PyInstaller --clean PlantTickets.spec
 ```
+El ejecutable se genera en `dist/PlantTickets.exe`. Para crear un instalador, instala Inno Setup y compila `PlantTickets.iss`.
 
-El ejecutable se crea en `dist/PlantTickets.exe`. Para crear un instalador, instala Inno Setup y compila `PlantTickets.iss`.
+## Despliegue en Streamlit Community Cloud
+1. Selecciona el repositorio de GitHub.
+2. Usa la rama `main`.
+3. Configura `web_app.py` como archivo principal.
+4. Confirma que `requirements.txt` estÃ¡ en la raÃ­z.
+5. Tras cada actualizaciÃ³n, revisa el despliegue y prueba carga de Excel, validaciÃ³n, generaciÃ³n y descarga de PDF.
 
 ## Datos y privacidad
+En ejecuciÃ³n local, los archivos se procesan en el equipo donde se ejecuta la aplicaciÃ³n. En una aplicaciÃ³n alojada, los archivos cargados se procesan en el entorno del servicio de alojamiento.
+- No publiques datos personales, claves, tokens, archivos de licencia, bases privadas ni PDF generados con informaciÃ³n restringida.
+- Usa datos sintÃ©ticos o anonimizados para capturas, pruebas y demostraciones.
+- AsegÃºrate de contar con autorizaciÃ³n para procesar los datos y revisa las condiciones del servicio de alojamiento.
 
-No se incluye la base de datos de colecciones. La aplicación web procesa el archivo que el usuario carga y genera el PDF para su descarga. En la ejecución local, el procesamiento ocurre en el equipo donde se ejecuta la aplicación.
+## Control de calidad
+- Revisa los errores y advertencias de la validaciÃ³n.
+- Comprueba una muestra del PDF antes de imprimir un lote.
+- Imprime al 100 % de escala, sin ajustar a pÃ¡gina, y verifica las dimensiones.
+- La herramienta no sustituye la revisiÃ³n taxonÃ³mica ni las polÃ­ticas de la colecciÃ³n.
 
-Si despliegas Streamlit en un servidor, los archivos cargados se procesarán en ese servidor. No publiques información sensible ni datos de colecciones sin autorización y revisa las obligaciones de privacidad antes de desplegar.
-
-Los Excel locales, archivos de licencia, claves privadas, ejecutables y PDF generados están excluidos del repositorio mediante `.gitignore`.
+## Contribuir
+Consulta [CONTRIBUTING.md](CONTRIBUTING.md). Para errores o propuestas, utiliza las plantillas de Issues.
 
 ## Licencia
+Licencia MIT; consulta [`LICENSE`](LICENSE).
 
-Este proyecto se distribuye bajo la licencia MIT. Consulta el archivo `LICENSE`.
+## Estado
+VersiÃ³n inicial pÃºblica en desarrollo. La versiÃ³n web pasÃ³ una prueba manual de carga, validaciÃ³n y generaciÃ³n/descarga de PDF. Se recomienda ampliar las pruebas automatizadas antes de utilizarla en flujos institucionales crÃ­ticos.
 
-## Estado del proyecto
-
-Versión inicial de desarrollo. Antes de usarlo para una colección oficial, revisa las etiquetas generadas y confirma su formato físico mediante una impresión de prueba.
