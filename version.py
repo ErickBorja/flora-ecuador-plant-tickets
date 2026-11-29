@@ -1,0 +1,3 @@
+APP_NAME = "Plant Tickets"
+APP_VERSION = "0.1.0"
+APP_VERSION_TEXT = f"{APP_NAME} v{APP_VERSION}"

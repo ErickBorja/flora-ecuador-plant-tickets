@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build artefacts
+build/
+dist/
+*.spec.bak
+*.exe
+*.msi
+*.dll
+
+# Private/local data
+data/*.xlsx
+data/*.xlsm
+data/*.xls
+*.lic
+private_key.pem
+**/private_key.pem
+.env
+.env.*
+!.env.example
+
+# Generated outputs
+output/*
+!output/.gitkeep
+*.pdf
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
